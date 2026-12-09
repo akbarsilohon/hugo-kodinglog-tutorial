@@ -1,4 +1,44 @@
-baseURL = 'https://example.org/'
+baseURL = "https://silohon.com/"
 locale = 'en-us'
-title = 'My New Hugo Project'
+title = "KodingLog"
 theme = 'kodinglog-hugo'
+
+[params]
+  logo = "/sites/logo.png"
+  favicon = "/sites/favicon.png"
+
+[menu]
+  [[menu.navbar]]
+  name = "Home"
+  url = "/"
+  weight = 1
+
+  [[menu.navbar]]
+  name = "Blog"
+  url = "/blog"
+  weight = 2
+
+  [[menu.navbar]]
+  name = "Kontak"
+  url = "/hubungi-kami"
+  weight = 3
+
+  [[menu.footer]]
+  name = "Home"
+  url = "/"
+  weight = 1
+
+  [[menu.footer]]
+  name = "Tentang Kami"
+  url = "/tentang-kami"
+  weight = 2
+
+  [[menu.footer]]
+  name = "Kebijakan Privasi"
+  url = "/kebijakan-privasi"
+  weight = 3
+
+  [[menu.footer]]
+  name = "Terms"
+  url = "/tos"
+  weight = 4

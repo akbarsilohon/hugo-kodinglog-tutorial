@@ -1,1 +1,41 @@
-<p>Copyright {{ now.Year }}. All rights reserved.</p>
+<footer class="footer" id="footer">
+    <div class="footer_inner">
+        <nav class="footer_nav">
+            {{ range site.Menus.footer }}
+                <a href="{{ .URL }}" class="footer_nav_link">
+                    {{ .Name }}
+                </a>
+            {{ end }}
+        </nav>
+    </div>
+    <p class="footer_text">&copy; {{ now.Year }} {{ .Site.Title }} | All rights reserved.</p>
+</footer>
+
+<script>
+    const menuOpen = document.querySelector('.menu_open');
+    const menuClose = document.querySelector('#menuClose');
+    const flexboxMenu = document.querySelector('#flexboxmenu');
+    const menuOverlay = document.querySelector('#menuOverlay');
+
+    function openMenu() {
+        flexboxMenu.classList.add('active');
+        menuOverlay.classList.add('active');
+        document.body.style.overflow = 'hidden';
+    }
+
+    function closeMenu() {
+        flexboxMenu.classList.remove('active');
+        menuOverlay.classList.remove('active');
+        document.body.style.overflow = '';
+    }
+
+    menuOpen.addEventListener('click', openMenu);
+    menuClose.addEventListener('click', closeMenu);
+    menuOverlay.addEventListener('click', closeMenu);
+
+    document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape') {
+            closeMenu();
+        }
+    });
+</script>
