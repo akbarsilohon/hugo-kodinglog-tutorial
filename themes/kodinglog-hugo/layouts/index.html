@@ -1,0 +1,8 @@
+{{ define "customCss" }}
+<link rel="stylesheet" href="{{ "/css/home.css" | absURL }}">
+{{ end }}
+
+{{ define "main" }}
+{{ partial "home/hero.html" . }}
+{{ partial "home/posts.html" . }}
+{{ end }}

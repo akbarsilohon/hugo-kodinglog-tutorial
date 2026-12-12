@@ -7,6 +7,17 @@ theme = 'kodinglog-hugo'
   logo = "/sites/logo.png"
   favicon = "/sites/favicon.png"
 
+  # Hero
+  heroImage = "/sites/hero.jpg"
+  heroBadge = "Tutorial Hugo"
+  heroTitle = "Belajar Hugo Bareng KodingLog dari Nol"
+  heroDescription = "Panduan belajar Hugo Static Site Generator dari dasar hingga mahir. Mulai dari instalasi, konfigurasi, membuat theme, hingga membangun website modern yang cepat dan ringan."
+  heroButtonText = "Mulai Belajar"
+  heroButtonUrl = "/blog"
+
+[permalinks]
+  posts = "/:slug"
+
 [menu]
   [[menu.navbar]]
   name = "Home"

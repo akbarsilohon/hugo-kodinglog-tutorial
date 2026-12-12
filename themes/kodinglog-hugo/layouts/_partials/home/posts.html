@@ -1,0 +1,52 @@
+<section class="blog" id="blog">
+    <div class="section_heading">
+        <h2 class="section_tile">Blog Post</h2>
+        <p class="blog_desc">Jelajahi berbagai artikel dan tutorial terbaru seputar teknologi dan pemrograman.</p>
+    </div>
+
+    <div class="blogLoops">
+        {{ range first 6 (where .Site.RegularPages "Type" "blog") }}
+
+            {{ $thumbnail := .Params.image | default "/sites/hero.jpg" }}
+            {{ $category := .Params.categories | default (slice "Tutorial") }}
+            {{ $description := .Description | default .Summary | default "Temukan berbagai informasi, tutorial, dan wawasan menarik dalam artikel ini." }}
+
+            <article class="blogCard">
+                <a href="{{ .RelPermalink }}" class="blogThumb">
+                    <img
+                        src="{{ $thumbnail | absURL }}"
+                        alt="{{ .Title }}"
+                        class="blogThumb_image"
+                        loading="lazy"
+                        decoding="async"
+                    >
+                </a>
+
+                <div class="blogCard_body">
+                    <div class="blogCard_meta">
+                        <span class="blogCard_category">
+                            {{ index $category 0 }}
+                        </span>
+
+                        <time datetime="{{ .Date.Format "2006-01-02" }}">
+                            {{ .Date.Format "02 Jan 2006" }}
+                        </time>
+                    </div>
+
+                    <h2 class="blogCard_title">
+                        <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+                    </h2>
+
+                    <p class="blogCard_desc">
+                        {{ $description | plainify | htmlUnescape | truncate 150 }}
+                    </p>
+                </div>
+            </article>
+
+        {{ end }}
+    </div>
+
+    <a href="{{ "/blog/" | relURL }}" class="actionToBlog">
+        Lihat Semua
+    </a>
+</section>

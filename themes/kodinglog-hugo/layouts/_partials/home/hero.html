@@ -1,0 +1,15 @@
+<section class="hero" id="home">
+    <div class="heroInners">
+        <div class="heroLeft">
+            <span class="heroBadge">{{ .Site.Params.heroBadge }}</span>
+            <h1>{{ .Site.Params.heroTitle }}</h1>
+            <p>{{ .Site.Params.heroDescription }}</p>
+            <a href="{{ .Site.Params.heroButtonUrl | absURL }}" class="heroButton">
+                {{ .Site.Params.heroButtonText }}
+            </a>
+        </div>
+        <div class="heroRight">
+            <img src="{{ .Site.Params.heroImage | absURL }}" alt="{{ .Site.Title }}" class="heroImage">
+        </div>
+    </div>
+</section>
